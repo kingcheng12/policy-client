@@ -1,0 +1,1 @@
+A small insurance policy processing library written like production software, with typed models, clean interfaces, error handling, automated tests, and a proper package structure.
