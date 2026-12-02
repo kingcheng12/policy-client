@@ -1,8 +1,20 @@
+from typing import Protocol
+
+from .models import Policy, Claim
+
+
+class PolicyRepository(Protocol): # use this for dependency injection
+
+    def get_policy(self, policy_id: str) -> Policy:
+        ...
+
+    def get_claims(self, policy_id: str) -> tuple[Claim, ...]:
+        ...
+
 from collections.abc import Iterable
 
 from .exceptions import PolicyNotFoundError
 from .models import Claim, Policy
-
 
 class InMemoryPolicyRepository:
 
