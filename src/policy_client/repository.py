@@ -1,5 +1,8 @@
 from collections.abc import Iterable
 
+from .exceptions import PolicyNotFoundError
+from .models import Claim, Policy
+
 
 class InMemoryPolicyRepository:
 
@@ -15,11 +18,10 @@ class InMemoryPolicyRepository:
         self._claims = tuple(claims)
 
     def get_policy(self, policy_id: str) -> Policy:
-        # TODO: Find and return the requested policy.
-        # Raise PolicyNotFoundError if missing.
-        raise NotImplementedError
+        try:
+            return self._policies[policy_id]
+        except KeyError:
+            raise PolicyNotFoundError(policy_id) from None
 
     def get_claims(self, policy_id: str) -> tuple[Claim, ...]:
-        # TODO: Return claims belonging to this policy.
-        # Return an empty tuple when none exist.
-        raise NotImplementedError
+        return tuple(claim for claim in self._claims if claim.policy_id == policy_id)
