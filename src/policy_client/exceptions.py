@@ -1,0 +1,2 @@
+class PolicyNotFoundError(LookupError):
+    pass
